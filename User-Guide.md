@@ -12,6 +12,8 @@
 3. [Module 3: Horizon Method Illumination Simulation](#module-3-horizon-method-illumination-simulation)  
 4. [Module 4: Location Search](#module-4-location-search)  
 5. [Module 5: Height Analysis](#module-5-height-analysis)  
+6. [Module 6: Projection Coverage Analysis](#module-6-projection-coverage-analysis)
+
 
 
 # Module 1: Terrain 3D Model Generation
@@ -154,4 +156,12 @@ This module takes a set of locations and incrementally increases in the height o
 7. Upon completion, the final height will be displayed, and a figures will be generated showing how the illumination percentage changed with height, and what the sun path looks like relative to the horizon at the reported height.  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/image075.png)
 
+
+
+
+
+
+# Module 6: Projection Coverage Analysis
+
+This module is intended to answer two questions. First, given a set of solar reflector locations and heights, where can sunlight be redirected? Second, is there a region into which sunlight can be continuously redirected? This module answers these questions by first generating line of sight (LOS) maps for every reflector position in the given set. Given some reflector diameter size, the influence of distance-based falloff is then computed for each of these LOS maps, and a combined power projection figure is generated. The corresponding “energy oasis” is then determined—this is the region that can benefit from redirected sunlight from all reflectors in the set.
 
