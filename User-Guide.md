@@ -9,10 +9,15 @@
 ##Module 1: Terrain 3D Model Generation
 
 1. Start MATLAB, browse for and set \LIST\ as the working directory  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_workspace.png)
+
 2. In the Command Window, enter “run M1_terrain_3d_model_generation”  
+
+3. Specify a project folder name. This directory will be created in \LIST\, and generated data will be stored here.
+
 3. Select a CSV file containing raw terrain coordinate data  
     a. An example CSV file for the Lunar south pole is included in \coordinate_data\EXAMPLE_south_pole.csv  
-    b. Coordinate data sets for any Lunar region can be obtained from the LOLA RDR Query Tool V2.0: http://oderest.rsl.wustl.edu/GDSWeb/GDSLOLARDR.html. Either select a named feature or specify latitude/longitude bounds. Select the following output options:  
+    b. 
 4. If you have already imported data from this CSV file, you will be asked if you’d like to re-import the data or use the previously-saved import.  
 5. If this is your first time importing data from the selected CSV file, you will be asked how many lines to skip between importing values. If you want to import the full dataset, enter 0. If you only want to import every 10th coordinate, for example, enter 9.  
 6. Once the data has been loaded or imported, you will be shown a preview of the terrain data and asked whether or not you wish to remove spurious data from the set.  
