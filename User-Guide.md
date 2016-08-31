@@ -1,4 +1,3 @@
-#User Guide
 ## Setup / Installation:
 1. Install MATLAB  
 2. Install Blender  
