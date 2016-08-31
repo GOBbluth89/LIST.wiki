@@ -259,5 +259,42 @@ The height analysis is a loop that increases location heights above ground level
 
 
 
+# Module 6: Projection Coverage Analysis
+
+This module is intended to answer two questions. First, given a set of solar reflector locations and heights, where can sunlight be redirected? Second, is there a region into which sunlight can be continuously redirected? This module answers these questions by first generating line of sight (LOS) maps for every reflector position in the given set. Given some reflector diameter size, the influence of distance-based falloff is then computed for each of these LOS maps, and a combined power projection figure is generated. The corresponding “energy oasis” is then determined—this is the region that can benefit from redirected sunlight from all reflectors in the set.
+
+The user is first asked to give terrain coordinate data (generated using Module 1) and an image directory (created in Module 2) to load a set of coordinates (created in module 4). The loaded image frame set location coordinates are converted to the terrain XYZ frame, and ground-level Z coordinates are found for each XY location using the terrain coordinate data. The user is then prompted to enter a reflector diameter value to use. This value affects the generated power projection figure by changing the distance-based drop-off. Finally, the user has to select the Blender scene originally used to generate the synthetic imagery.
+
+Following this, the specified Blender scene is modified to generate LOS maps for each location in the set. Essentially, a point source light is placed at the XYZ position of each location in the set, and a bird’s eye view image is rendered and imported for each. The resulting LOS maps are converted to black and white and used to generate distance-based falloff maps using the given reflector diameter. Finally, the overlap of the distance-based falloff maps is computed to show what the “energy oasis” for the set of locations looks like.
+
+
+- [ img ] = **blender_LOS_render**( scene_name, img_dir_name, x, y, z) renders a LOS map for a given location. This is done by modifying an existing input blender scene, rendering an image, saving it to a specified directory, and importing it.
+
+    This function effectively acts as an interface between MATLAB and Blender. A DOS command is created that opens Blender in the background, opens the input Blender scene, runs a python script, and renders an image. Arguments are passed to the python function for communicating the position and height of the location being assessed, and the resulting image is imported into MATLAB.
+
+        scene_name: path/name of Blender scene being modified (created using Module 2).
+        img_dir_name: directory in which to temporarily save the generated LOS maps
+        x, y, z: location (in XYZ frame) coordinates being assessed. Includes height.
+        img: rendered LOS map image
+
+
+- LOS_render_imagery.py – **LOS_render_imagery**(argv) modifies a Blender scene and renders a LOS map for a given location.
+
+    This is a python script that is run within Blender. The script first reads the input arguments sent from the calling MATLAB function (blender_LOS_render). These arguments are the directory into which to save the rendered image and the XYZ coordinates of the location being assessed. A point light object is created and placed at this location, its energy is increased to ensure contrast in the rendered image, and ray-tracing shadows are enabled. The existing “Lamp” sun light source is turned off, a keyframe is created, and the scene is rendered using the existing camera object.
+
+        argv[0]: directory into which to save rendered image
+        argv[1-3]: location x, y, and z coordinates in terrain XYZ frame
+
+
+- [ img ] = **LOS_falloff_map**( img_LOS, x_c, y_c, mirror_dia, x, y ) modifies a given LOS map to account for distance-based falloff using a given reflector diameter.
+
+    This function works through every pixel in the given image and computes its distance from the given reflector location. Based on this distance, which is converted back into the same units as the terrain XYZ data, the apparent angular diameter of the mirror is computed and compared with the size of the solar disk. The fractional difference between the two (bound between 0 and 1) is used to scale the brightness of the given pixel. Note that the distance here doesn’t account for changes in elevation. This can be done, but testing showed that it would increase the computation time by several orders of magnitude.
+
+        img_LOS: LOS image being modified
+        x,y_c: image-frame pixel coordinates of reflector location
+        mirror_dia: diameter of reflector (in meters)
+        x, y: XY terrain coordinate data
+        img: output modified LOS map including distance-based falloff
+
 
 
