@@ -68,5 +68,29 @@ https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_imager
 
 
 
+# Module 3: Horizon Method Illumination Simulation
 
+This module enables illumination simulation using a horizon method. In this case, rather than taking a “bird’s eye view” approach to illumination analysis, an observer is positioned at some location at or above ground level, and an artificial panorama is drawn of the local horizon line. Once the horizon geometry is known, comparison with the relative sun path gives information as to whether or not the observer can see the sun.  
+
+## Workflow
+1. Start MATLAB, browse for and set \LIST\ as the working directory (see Module 1 Workflow)  
+
+2. In the Command Window, enter “run M3_horizon_method_analysis”
+
+3. Specify an existing project folder name. Terrain data from Module 1 stored in this directory will be used, and additional data will be stored here.
+
+3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is included in \LIST\ephemeris_data\EXAMPLE_south_pole.txt)
+
+5. Specify location(s) at which to perform illumination simulation.
+    a. Left-click on a ground location you want to analyze.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_location.png)  
+    b. Enter the observer height above ground level for this location (in meters) and press OK.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_height.png)  
+    c. Continue adding locations in this way or continue.  
+
+6. A figure showing the sun path vs local horizon, as well as some illumination data (illumination percentage, max number of time steps consecutively in dark or light) will be shown:  
+    a. Example output for a single location:  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/horizon_view.png)  
+    b. Example output for a set of locations:  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/horizon_view_set.png)
 
