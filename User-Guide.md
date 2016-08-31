@@ -9,7 +9,7 @@
 # Sections
 1. [Module 1: Terrain 3D Model Generation](#module-1-terrain-3d-model-generation)  
 2. [Module 2: Synthetic Imagery Generation](#module-2-synthetic-imagery-generation)  
-3. [Module 3: Horizon Method Illumination Simulation](#module-3-horizon-illumination-simulation)  
+3. [Module 3: Horizon Method Illumination Simulation](#module-3-horizon-method-illumination-simulation)  
 4. [Module 4: Location Search](#module-4-location-search)  
 5. [Module 5: Height Analysis](#module-5-height-analysis)  
 
