@@ -175,4 +175,64 @@ From here, local horizon panoramas are generated for each designated observer lo
 
 
 
+# Module 4: Placement Search
+
+This module first asks the user to select a directory of images—preferably images generated using module 2. The images in this directory are then imported, converted to black and white, and the resulting image data is stored in a 3D array. This image data array is saved as a mat file in the image directory since it’s a lot faster to load the mat file than to reimport all the image data. If this mat file exists in the directory, the module will load it rather than importing the raw images.
+
+The user then has to specify a region of interest and give the max number of locations to include in each set. To specify the region of interest, the module creates an overall illumination figure for the loaded image data (stacking and normalizing all images), and the user clicks to designate two opposite corners of the search region. The search region is found by taking the max and min x and y coordinates of the two locations selected by the user. This search region is shown, and the option to either continue or re-select is given. Once the user selects to continue, they must enter the max number of locations to include in each set. This number represents the max number of locations that are considered in any given combination of locations. Finally, the user must specify the number of sets to evaluate. This input determines the number of sets of locations that will be evaluated using the set-cover algorithm.
+
+The placement search starts by sorting the pixels in the designated search region by illumination percentage. The image frame coordinates of the n most frequently illuminated pixels are returned (where n is the input number of sets to evaluate). These points serve as the starting points in the set-cover algorithm. The set cover algorithm starts with a single point and then finds the pixel that is most frequently illuminated while the first is dark. This repeats for m-1 additional points, yielding a total of m points in the set (m is the input max number of locations to include in each set). The coordinates for these n sets of (at max) m locations are returned along with their corresponding illumination percentages. The image frame coordinates of each location set are stored in “sets”. The coordinates of the first set would be stored in sets{1}, for example. The illumination percentages returned show how the illumination percentage of each set increases with each additional point in the set. For example, if the user specified that 50 sets be evaluated of at max 5 locations each, the returned “percentages” array will be of size 5x50. The first column shows how the illumination percentage of set 1 changes with each additional point. The value percentages(1,1) gives the illumination percentage of location set{1}(1,:). The value percentages(1,2) gives the percentage of the time steps in which either location set{1}(2,:) or set{1}(1,:) is illuminated, and so on.
+
+After completing the search, the set of locations with max illumination percentage are summarized, reported, and displayed.
+
+
+- [ img_data ] = **load_img_data**( img_directory,threshold ) converts images in a given directory into black and white and stores the resulting data in a MATLAB struct, img_data. The black and white threshold value is set by "threshold".
+
+    This function adds the path of the image directory, pulls the names of all the .png files in the directory, and determines the number of images that will be imported. Each image is then loaded and converted to black and while using the input threshold value. The resulting binary data is stored in a 3D array: (x pixel, y pixel, image number).
+
+        img_directory: directory containing images
+        threshold: threshold to use when converting to b&w (between 0 and 1)
+        img_data: b&w imagery data
+
+
+- [ x_max,y_max ] = **max_locs**( img_max_search,grid_x_range,grid_y_range,max_vals ) finds the array indices of the max values contained within a given range in a given array
+ 
+    This function first finds the max values in each column within some specified range of indices in the input array. The max value of this vector is found. The indices of this max value are then found and stored. The max value found is set equal to the min value in the array. This process is repeated "max_vals" times.
+
+        img_max_search: the array being searched
+        grid_x_range: the x indices to include in the search
+        grid_y_range: the y indices to include in the search
+        max_vals: specifies the number of max value locations to return
+        x/y_max: the array indices for the max values in the array
+
+
+- [ set_store, percentage_store ] = **set_cover_search**( img_data_bw, x_max, y_max, max_locations, img_overall_illumination, grid_y_range, grid_x_range ) finds location combinations using a greedy set cover algorithm search method that maximize combined illumination percentage. This operates by starting with an initial point, then finding the point that is most illuminated while the first point is dark. Then the point that is most illuminated while points 1 and 2 are dark is found, and so on. The process stops if you hit 100% illumination (at least one location is illuminated at every time step), or if adding a new location doesn't improve the combined illumination of the set.
+
+    This function loops through each starting pixel (described by x_max,y_max) and finds the percentage of time steps (as well as the indices) in which the intial point is illuminated. Based on this, time indices are found in which the point is dark. If no such indices exist, the set is saved, and the process continues to the next set. If dark indices are found for the initial point, a stacked and normalized image is created including just the images in which the points in the set are all dark. The max illuminated pixel in this image is returned and added to the set. The illumination percentage of the updated set is found and logged. This repeats until the specified max number of locations per set is reached, or until there are no dark indices found for the set. The sets found are stored in a cell array: sets{set number}(location number, [x value, y value]), and the percentages are stored in an array: percentages(number of locations, illumination percentage).
+
+        img_data_bw: imagery daya
+        x,y_max: x and y coordinates of initial starting points
+        max_locations: max number of loctions to allow in each set
+        img_overall_illumination: image to plot locations on for visualization
+        grid_y,x_range: x and y values of search region
+        set_store: sets of identified pixels
+        percentage_store: illumination percentages for location combinations. Each column shows how the illumination percentage increases as the point in the corresponding row of set_store is added to the set.
+
+
+- [ test_percentage,test_union ] = **illumination_union_test**( x_test,y_test,img_data_use ) gets overall illumination percentage and corresponding time history for set of image coordinates within given image data. The overall illumination percentage gives the percentage of images in which at least one set location is non-zero, and the time history gives the max value of the set locations in each image.
+
+    This function first gets the number of locations included in the set being evaluated, as well as the number of images included in the given image data. For each image, the value of the first location is found and stored. This time history is then compared with that of each additional point. For each image, the max value given by one of the set locations is then stored. To get the illumination percentage of the set, this is converted to binary, summed, and normalized.
+
+        x,y_test: x/y coordinates of pixel locations included in the set
+        img_data_use: 3D array containing image data.
+
+
+- **plot_locations**( img,y,x,grid_y,grid_x ) plots pixel locations and, optionally, search region in given image
+
+    This function displays the input image, plots a rectange of the given grid coordinates if given, and draws markers at the given x and y image coordinates.
+
+        img: image to be drawn on
+        y,x: x,y coordiantes to plot
+        grid_y,x: x and y image indices to draw box around
+
 
