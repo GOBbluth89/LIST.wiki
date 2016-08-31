@@ -4,5 +4,5 @@ This wiki includes both user guides and developer guides for LIST. The user guid
  
 [User Guide](user-guide)
 
-[Development Guide](development-guide)
+[Developer Guide](developer-guide)
 
