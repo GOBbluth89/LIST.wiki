@@ -175,7 +175,7 @@ From here, local horizon panoramas are generated for each designated observer lo
 
 
 
-# Module 4: Placement Search
+# Module 4: Location Search
 
 This module first asks the user to select a directory of images—preferably images generated using module 2. The images in this directory are then imported, converted to black and white, and the resulting image data is stored in a 3D array. This image data array is saved as a mat file in the image directory since it’s a lot faster to load the mat file than to reimport all the image data. If this mat file exists in the directory, the module will load it rather than importing the raw images.
 
@@ -234,5 +234,30 @@ After completing the search, the set of locations with max illumination percenta
         img: image to be drawn on
         y,x: x,y coordiantes to plot
         grid_y,x: x and y image indices to draw box around
+
+
+
+
+
+
+# Module 5: Height Analysis
+
+The user first specifies a text file containing ephemeris data, downloaded from the JPL HORIZONS system. This data is extracted and imported into MATLAB. The user then needs to specify the corresponding XYZ terrain coordinate data. This is created in Module 1, and the input here expects a .mat file ending in “xyz”. The final user input is a directory containing synthetic images. As of version 0.5, Module 4 (placement search) saves the best set of locations found in a search region in that imagery directory as “best_set.mat”. Module 5 assumes that the set of locations being assessed are one such set of locations. A future version of this module will allow the user to specify locations using an alternative method. The location coordinates loaded from “best_set.mat” are in the image frame, so they are then converted into the XYZ frame. That is, the pixel coordinates of a location are converted into XY coordinates relative to the loaded XYZ terrain data.
+
+The height analysis is a loop that increases location heights above ground level until the evaluated combination illumination percentage reaches 100%. As of version 0.5, the height increment is dynamic based and changes based on how low below the horizon the sun is, and how far away the horizon is at that azimuth. This is an attempt to cut down on computation time. Note that all location heights are raised together.
+
+
+- [ xyz_x, xyz_y ] = **img2xyz**( pixel_x,pixel_y,x,y ) converts image frame pixel location to XYZ terrain coordinate frame
+
+    This function operates using the assumption that the synthetic imagery (as of version 0.5) is always square (960 by 960 pixels) and sized to cover the max span of X or Y values in the terrain coordinate data. This lets us relate pixel unit length to the units of the XYZ terrain coordinate data.
+
+        pixel_x,y: pixel coordinates in image frame. Origin is top left of image.
+        x,y: terrain data coordinates (in XYZ frame).
+        xyz_x,y: XYZ frame values of pixel coordinates
+
+
+
+
+
 
 
