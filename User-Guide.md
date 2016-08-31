@@ -7,7 +7,7 @@
 
 
 # Sections
-1. [Module 1: Terrain 3D Model Generation](module-1-terrain-3d-model-generation)
+1. [Module 1: Terrain 3D Model Generation](#module-1-terrain-3d-model-generation)
 
 
 # Module 1: Terrain 3D Model Generation
