@@ -1,3 +1,12 @@
+# Sections
+1. [Module 1: Terrain 3D Model Generation](#module-1-terrain-3d-model-generation)  
+2. [Module 2: Synthetic Imagery Generation](#module-2-synthetic-imagery-generation)  
+3. [Module 3: Horizon Method Illumination Simulation](#module-3-horizon-method-illumination-simulation)  
+4. [Module 4: Location Search](#module-4-location-search)  
+5. [Module 5: Height Analysis](#module-5-height-analysis)  
+6. [Module 6: Projection Coverage Analysis](#module-6-projection-coverage-analysis)
+
+
 # Module 1: Terrain 3D Model Generation
 
 M1_terrain_3d_model_generation starts by asking the user for the CSV file to import. If data has previously been imported with this filename, the user has the option to either read in that data or re-import the data. If importing data, the user has to specify the number of lines to skip between importing coordinate points. The imported lat/long/radius (LLR) data is then saved as a .mat file. The LLR data is then transformed into XYZ coordinate data centered on the middle latitude and longitude point and oriented with Z up. +Y is in the direction of 0 azimuth. The user then has the option to remove spurious data points, which can be done in a series of tiles if the dataset contains greater than 10,000 coordinates. This cleaning process can be repeated several times until no spurious data is visible in the terrain model preview. Once done with cleaning, the cleaned XYZ coordinates are saved to a .mat file, and an STL 3D model is exported.
