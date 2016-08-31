@@ -6,7 +6,11 @@
     c. If a custom install location is selected, the installation location needs to be changed in \LIST\source\module_2\blender_path.m  
 
 
-#Module 1: Terrain 3D Model Generation
+# Sections
+1. [Module 1: Terrain 3D Model Generation](module-1-terrain-3d-model-generation)
+
+
+# Module 1: Terrain 3D Model Generation
 
 The purpose of this module is to convert raw LOLA coordinate data for a given lunar region into a clean 3D model. The raw coordinate data is expected to contain latitude, longitude, and radius values, and it can be obtained from the Lunar Orbital Data Explorer, which is part of the PDS Geosciences Node run by Washington University in St. Louis (http://ode.rsl.wustl.edu/moon/). The module allows one to import a specified fraction of the raw coordinate data. This is done by importing every nth row in the input CSV file. The raw coordinate data is then converted to a regularly spaced mesh, which allows for computation of the Laplacian of the surface. This in turn allows for identification and removal of spurious data points from the original raw coordinate data. Depending on the number of coordinates contained in the dataset, the region may be split into tiles when removing spurious data. The cleaned coordinate data is then saved as an STL 3D model.
 
@@ -122,3 +126,28 @@ This module is focused on identifying combinations of locations in a given regio
 
 8. When completed, figures show the location combination set that maximizes combined illumination, as well as the combined illumination percentages of all sets evaluated. The image frame pixel coordinates are displayed for the set that maximized combined illumination, and its corresponding illumination percentage is given.  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/placement_search_output.png)
+
+
+
+
+# Module 5: Height Analysis
+
+This module takes a set of locations and incrementally increases in the height of the locations in the set until either a max height limit is reached, or until the combined illumination percentage of the set reaches 100%. Data is logged while incrementing height, and plots are generated that show how combined illumination percentage changes with height. This is useful for assessing the trade-off between height above ground level and illumination percentage.  
+
+## Workflow:
+
+1. Start MATLAB, browse for and set \LIST\ as the working directory (see Module 1 Workflow)  
+
+2. In the Command Window, enter “run M5_placement_height_analysis”
+
+3. Specify an existing project folder name. Terrain data in this directory will be used, and additional data will be stored here.
+
+3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is included in \LIST\ephemeris_data\EXAMPLE_south_pole.txt)
+
+5. The module will iteratively increase the height of the locations above ground level until at least one location in the set can see the sun at all times included in the loaded ephemeris data.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/horizon_generation.png)  
+
+7. Upon completion, the final height will be displayed, and a figures will be generated showing how the illumination percentage changed with height, and what the sun path looks like relative to the horizon at the reported height.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/image075.png)
+
+
