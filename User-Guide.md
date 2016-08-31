@@ -8,6 +8,9 @@
 
 #Module 1: Terrain 3D Model Generation
 
+The purpose of this module is to convert raw LOLA coordinate data for a given lunar region into a clean 3D model. The raw coordinate data is expected to contain latitude, longitude, and radius values, and it can be obtained from the Lunar Orbital Data Explorer, which is part of the PDS Geosciences Node run by Washington University in St. Louis (http://ode.rsl.wustl.edu/moon/). The module allows one to import a specified fraction of the raw coordinate data. This is done by importing every nth row in the input CSV file. The raw coordinate data is then converted to a regularly spaced mesh, which allows for computation of the Laplacian of the surface. This in turn allows for identification and removal of spurious data points from the original raw coordinate data. Depending on the number of coordinates contained in the dataset, the region may be split into tiles when removing spurious data. The cleaned coordinate data is then saved as an STL 3D model.
+
+##Workflow:
 1. Start MATLAB, browse for and set \LIST\ as the working directory  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_workspace.png)
 
@@ -40,4 +43,30 @@
 
 
 
-#Module 2:
+#Module 2: Synthetic Imagery Generation  
+
+This module allows one to generate synthetic imagery of a lunar region using real sun position data. The inputs are an STL 3D model (preferably one generated using Module 1) and ephemeris data for the sun. This ephemeris data is obtainable from the JPL HORIZONS system (http://ssd.jpl.nasa.gov/horizons.cgi). Substitute the latitude and longitude values at the center of the 3D terrain model (contained in a text file of the same name), and set the time span to your desired range and step size. Note that positive latitude is North, and positive longitude is East. The downloaded .txt file should be renamed to something descriptive and moved to the LIST "ephemeris_data" directory. A Blender scene is created and stored in the "blender" directory, and rendered images are stored in a directory named after the loaded STL 3D terrain model within the "blender" directory.
+
+##Workflow:
+1. Start MATLAB, browse for and set \LIST\ as the working directory (see Module 1 Workflow)
+
+2. In the Command Window, enter “run M2_synthetic_imagery_generation”  
+
+3. Specify an existing project folder name. The STL file in this directory will be used, and additional data will be stored here.
+
+3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is included in \LIST\ephemeris_data\EXAMPLE_south_pole.txt)
+
+4. Specify a square region of interest by clicking on two opposite corners of the region you are interested in imaging. 
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/region_of_interest.png)
+
+5. Rendered images are stored in \LIST\[project name]\synthetic_imagery
+https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_imagery.png
+
+6. Some example imagery is shown here. Note that these were generated using fairly low coordinate resolution data (imported every ~40th line in Module 1).
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_image1.png)  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_image.png)
+
+
+
+
+
