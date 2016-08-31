@@ -94,3 +94,31 @@ This module enables illumination simulation using a horizon method. In this case
     b. Example output for a set of locations:  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/horizon_view_set.png)
 
+
+
+# Module 4: Location Search  
+
+This module is focused on identifying combinations of locations in a given region that maximize the percentage of time that at least one location in the set can see the sun. This module uses the synthetic imagery generated using Module 2. The user specifies a directory of images and follows prompts to designate a search region and to specify the max number of locations to consider. Working down through the most frequently illuminated pixels in the image set, a set cover algorithm is used to find sets of locations that best complement one another to maximize sunlight availability. Given a starting location, the location is found that is most frequently illuminated with the first location is dark. The next point is the location that is most frequently illuminated while the first two points are both dark, and so on, until at least one location in the set is always illuminated, or until there are no additional locations that would increase the combined illumination percentage of the set.  
+
+## Workflow:
+
+1. Start MATLAB, browse for and set \LIST\ as the working directory (see Module 1 Workflow)  
+
+2. In the Command Window, enter “run M4_placement_search”
+
+3. Specify an existing project folder name. Imagery generated using Module 2 and stored in this directory will be used, and additional data will be stored here.
+
+4. Click two opposite corners defining the rectangular region that you wish to search. The search region you selected will be shown, and you’ll have the option to proceed or re-select. *Note: do not allow search region to extend beyond terrain in image.*  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_search_region.png)
+
+5. Specify the max number of locations to include in each set that is evaluated.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/max_locations.png)
+
+6. Specify the max number of sets to evaluate.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/number_of_sets.png)
+
+7. The placement search displays status information including which set it is evaluating, showing the current placement locations and corresponding illumination percentage.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/placement_search.png)
+
+8. When completed, figures show the location combination set that maximizes combined illumination, as well as the combined illumination percentages of all sets evaluated. The image frame pixel coordinates are displayed for the set that maximized combined illumination, and its corresponding illumination percentage is given.  
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/placement_search_output.png)
