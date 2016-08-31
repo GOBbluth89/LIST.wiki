@@ -105,3 +105,74 @@ Note that all Blender actions happen in the background. Interaction between MATL
 - render_imagery.py – **render_imagery**(argv) sets the output file directory and renders all frames in the Blender scene animation
 
     This is a python script that is run within Blender. A single argument is read from the DOS command that contains the desired directory in which to save the rendered images. All frames in the animation (start frame to end frame) are then rendered.
+
+
+
+
+# Module 3: Horizon Method Illumination Simulation
+
+“M3_horizon_method_analysis” starts by asking the user for ephemeris data and terrain coordinate data. The ephemeris and terrain data is imported, and the elevation of the sun is adjusted to consider visibility of the upper edge of the sun. The user is then able to designate one or more observer locations by clicking on a figure of the terrain. For each location, the user is asked to input an observer height, in meters. For each location, the observer XYZ coordinates are then determined. The observer X and Y coordinates are simply the XY coordinates of where the user clicked. The Z coordinate is determined by adding the input height to the Z height of the terrain where the user clicked. Specifically, this height is found by looking at the nearest 5 (a variable input for “z_find”) terrain coordinates and using the max Z value. This is to ensure that a height of zero doesn’t put the observer below the terrain surface level.
+
+From here, local horizon panoramas are generated for each designated observer location and compared with the path of the sun. Further detail about this process is given in the description for the “horizon_analysis” function below.
+
+
+- [eph_azi,eph_elev] = **import_ephemeris**(filename) imports ephemeris azimuth and elevation data from .dat file.
+
+        filename: combined path and filename of ephemeris .dat file
+        eph_azi: ephemeris azimuth data, in degrees, wrapped from -180 to 180
+        eph_elev: ephemeris elevation data, in degrees
+
+
+
+- [z_c] = **z_find**(x_c,y_c,x,y,z,closest) returns the max z coordinate value for the set of n terrain coordinates in closest proximity to the input observer x and y coordinates (x_c, y_c)
+
+        x,y: x and y coordinates of observer
+        x,y,z: terrain coordinate data
+        closest: number of terrain coordinates closest to the observer to consider. Max z value of these is returned.
+
+
+- [phi,theta,dist] = **horizon_vals**(x_obs,y_obs,z_obs,x,y,z) computes azimuth and elevation of terrain data coordinates relative to observer locations.
+
+        x,y,z_obs: observer x,y,z coordinates (use same reference frame as terrain data)
+        x,y,z: terrain coordinate data
+        phi: relative AZIMUTH value (in degrees from -180 to 180)
+        theta: relative ELEVATION value (in degrees)
+        dist: distance between observer and coordinate
+
+
+- [phi_plot, theta_plot, dist_plot] = **horizon_clean**(phi, theta, viz) gets horizon line (azimuth, elevation) based on terrain relative azimuth/elevation data. The basic idea here is: Go from -180 to 180 azimuth, look at max n values in large arc. If small variance, find max value in small arc. If large variance, use max value in the large arc.
+
+        phi: azimuth of terrain coordinate data relative to observer (in degrees)
+        theta: elevation of terrain coordinate data relative to observer (in deg)
+        viz: sets whether or not to visualize data (1 or 0)
+        phi_plot: horizon line azimuth values
+        theta_plot: horizon line elevation values
+        dist_plot: horizon line distance values
+
+
+- [ max_on, max_off ] = **max_on_off**( vector ) outputs max continuous sequence greater than zero and equal to zero in a given vector
+
+        vector: input vector
+        max_on: max number of non-zero values in a row in the vector
+        max_off: max number of zero values in a row in the vector
+
+
+- [LOS_set_percentage, LOS_set, sun_elev_rel, dist_sun_azi] = horizon_analysis(x_obs, y_obs, z_obs, x, y, z, eph_azi, eph_elev) performs illumination simulation analysis using the horizon method, in which an artificial horizon is created for the given terrain data and compared with the relative path of the sun.
+
+    This is done by first computing, for each observer location, the local azimuth and elevation for every terrain coordinate. This raw azimuth (phi) and elevation (theta) data is then converted into a horizon line. This is effectively done by breaking the horizon into a series of segments and using the max elevation value in a segment. For robustness, this process actually first looks at a larger segment and assesses the standard deviation of values in the large arc. If this “forecast” arc has a lot of deviation, the max value in the large arc is reported as the horizon line. Otherwise, the max value of a smaller segment is used. The current angular sizes of the large and small arcs here are currently set as 5 degrees and 0.5 degrees. Figures illustrating the results of this process can be displayed.
+
+    Once horizon lines for each location have been determined, they are compared with the loaded sun path contained in the selected ephemeris data. This is done by interpolating the horizon elevation for each azimuth value contained in the ephemeris data and comparing with the corresponding sun elevation data. Figures are then generated showing the sun path vs the horizon line, and the illumination percentages and max periods of continuous light or dark for each location are reported. These values are similarly also reported for the set of locations. This indicates the percentage of time-steps in which at least one location in the set can see the sun, as well as the max number of consecutive time-steps in which at least one location can see the sun, and the max number of consecutive time-steps in which no location can see it.
+
+        x,y,z_obs: observer coordinates in XYZ coordinate frame (same as terrain coordinate data)
+        x,y,z: terrain coordinate data
+        eph_azi: sun azimuth from ephemeris data
+        eph_elev: sun elevation from ephemeris data
+        LOS_set_percentage: combined illumination percentage over ephemeris data points for set of observer locations
+        LOS_set: illumination time histories for set of observer locations
+        sun_elev_rel: sun elevation relative to horizon lines
+        dist_sun_rel: distance from observer to horizon at sun positions
+
+
+
+
+
