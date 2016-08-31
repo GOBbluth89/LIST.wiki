@@ -1,4 +1,4 @@
-## Setup / Installation:
+# Setup / Installation:
 1. Install MATLAB  
 2. Install Blender  
     a. The Blender installer can be downloaded here: https://www.blender.org/download/  
@@ -6,7 +6,7 @@
     c. If a custom install location is selected, the installation location needs to be changed in \LIST\source\module_2\blender_path.m  
 
 
-##Module 1: Terrain 3D Model Generation
+#Module 1: Terrain 3D Model Generation
 
 1. Start MATLAB, browse for and set \LIST\ as the working directory  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_workspace.png)
@@ -15,7 +15,7 @@
 
 3. Specify a project folder name. This directory will be created in \LIST\, and generated data will be stored here.
 
-3. Select a CSV file containing raw terrain coordinate data. (An example CSV file for the Lunar south pole is included in \coordinate_data\EXAMPLE_south_pole.csv)  
+3. Select a CSV file containing raw terrain coordinate data. For more information, see [[downloading-terrain-data]]. (An example CSV file for the Lunar south pole is included in \coordinate_data\EXAMPLE_south_pole.csv)  
 
 4. If you have already imported data from this CSV file, you will be asked if you’d like to re-import the data or use the previously-saved import.  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/previous_import.png)
@@ -38,3 +38,6 @@
 10. The created STL is stored in \LIST\[project name] and can be opened with your 3D model viewer of choice (shown here is the built-in viewer in Windows 10).  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/stl_view.png)
 
+
+
+#Module 2:
