@@ -20,7 +20,7 @@
 
 The purpose of this module is to convert raw LOLA coordinate data for a given lunar region into a clean 3D model. The raw coordinate data is expected to contain latitude, longitude, and radius values, and it can be obtained from the Lunar Orbital Data Explorer, which is part of the PDS Geosciences Node run by Washington University in St. Louis (http://ode.rsl.wustl.edu/moon/). The module allows one to import a specified fraction of the raw coordinate data. This is done by importing every nth row in the input CSV file. The raw coordinate data is then converted to a regularly spaced mesh, which allows for computation of the Laplacian of the surface. This in turn allows for identification and removal of spurious data points from the original raw coordinate data. Depending on the number of coordinates contained in the dataset, the region may be split into tiles when removing spurious data. The cleaned coordinate data is then saved as an STL 3D model.
 
-##Workflow:
+## Workflow:
 1. Start MATLAB, browse for and set \LIST\ as the working directory  
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/set_workspace.png)
 
@@ -53,11 +53,11 @@ The purpose of this module is to convert raw LOLA coordinate data for a given lu
 
 
 
-#Module 2: Synthetic Imagery Generation  
+# Module 2: Synthetic Imagery Generation  
 
 This module allows one to generate synthetic imagery of a lunar region using real sun position data. The inputs are an STL 3D model (preferably one generated using Module 1) and ephemeris data for the sun. This ephemeris data is obtainable from the JPL HORIZONS system (http://ssd.jpl.nasa.gov/horizons.cgi). Substitute the latitude and longitude values at the center of the 3D terrain model (contained in a text file of the same name), and set the time span to your desired range and step size. Note that positive latitude is North, and positive longitude is East. The downloaded .txt file should be renamed to something descriptive and moved to the LIST "ephemeris_data" directory. A Blender scene is created and stored in the "blender" directory, and rendered images are stored in a directory named after the loaded STL 3D terrain model within the "blender" directory.
 
-##Workflow:
+## Workflow:
 1. Start MATLAB, browse for and set \LIST\ as the working directory (see Module 1 Workflow)
 
 2. In the Command Window, enter “run M2_synthetic_imagery_generation”  
