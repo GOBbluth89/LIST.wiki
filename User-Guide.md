@@ -64,13 +64,13 @@ This module allows one to generate synthetic imagery of a lunar region using rea
 
 3. Specify an existing project folder name. The STL file in this directory will be used, and additional data will be stored here.
 
-3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is included in \LIST\ephemeris_data\EXAMPLE_south_pole.txt)
+3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is available [here](https://www.dropbox.com/s/6k96tri6gwury7f/SC_test_10days.txt?dl=0).
 
 4. Specify a square region of interest by clicking on two opposite corners of the region you are interested in imaging. 
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/region_of_interest.png)
 
 5. Rendered images are stored in \LIST\[project name]\synthetic_imagery
-https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_imagery.png
+![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_imagery.png)
 
 6. Some example imagery is shown here. Note that these were generated using fairly low coordinate resolution data (imported every ~40th line in Module 1).
 ![](https://github.com/GOBbluth89/LIST/blob/master/user_guide_files/synthetic_image1.png)  
@@ -89,7 +89,7 @@ This module enables illumination simulation using a horizon method. In this case
 
 3. Specify an existing project folder name. Terrain data from Module 1 stored in this directory will be used, and additional data will be stored here.
 
-3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is included in \LIST\ephemeris_data\EXAMPLE_south_pole.txt)
+3. Select a .txt file containing Solar ephemeris data. For additional information, see [[downloading-ephemeris-data]] (An example file containing ephemeris data is available [here](https://www.dropbox.com/s/6k96tri6gwury7f/SC_test_10days.txt?dl=0).
 
 5. Specify location(s) at which to perform illumination simulation.
     a. Left-click on a ground location you want to analyze.  
