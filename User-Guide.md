@@ -1,6 +1,6 @@
 # Setup / Installation:
 1. Install MATLAB  
-2. Install Blender  
+2. Install Blender (**NOTE**: Use Blender 2.76)
     a. The Blender installer can be downloaded here: https://www.blender.org/download/  
     b. LIST assumes that Blender is installed in the default directory: C:\Program Files\Blender Foundation\Blender\blender.exe  
     c. If a custom install location is selected, the installation location needs to be changed in \LIST\source\module_2\blender_path.m  
